@@ -2,5 +2,21 @@
 	"endOfLine": "lf",
 	"printWidth": 100,
 	"tabWidth": 4,
-	"useTabs": true
+	"useTabs": true,
+
+	"overrides": [
+		{
+			"files": "**/*.jsonc",
+			"options": {
+				"trailingComma": "none"
+			}
+		},
+		{
+			"files": ["*.yaml", "*.yml"],
+			"options": {
+				"useTabs": false,
+				"tabWidth": 4
+			}
+		}
+	]
 }
