@@ -16,12 +16,15 @@ on:
                 required: true
                 type: string
         secrets:
-            gh_app_private_key:
+            triage_app_private_key:
                 required: true
+
+permissions: {}
 
 jobs:
     classify-issue:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-slim
+        timeout-minutes: 5
         outputs:
             is_organization_member: ${{ steps.classify.outputs.is_organization_member }}
         steps:
@@ -29,10 +32,9 @@ jobs:
               id: app-token
               uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
               with:
-                  client-id: ${{ vars.GH_APP_CLIENT_ID }}
-                  permission-contents: read
+                  client-id: ${{ vars.TRIAGE_APP_CLIENT_ID }}
                   permission-members: read
-                  private-key: ${{ secrets.gh_app_private_key }}
+                  private-key: ${{ secrets.triage_app_private_key }}
 
             - name: Checkout workflows repository
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,7 +42,6 @@ jobs:
                   persist-credentials: false
                   ref: ${{ job.workflow_sha }}
                   repository: ${{ job.workflow_repository }}
-                  token: ${{ steps.app-token.outputs.token }}
 
             - name: Validate required issue type
               env:
@@ -58,24 +59,17 @@ jobs:
     handle-non-member-issue:
         needs: classify-issue
         if: ${{ needs.classify-issue.outputs.is_organization_member == 'false' }}
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-slim
+        timeout-minutes: 5
+        permissions:
+            issues: write
         steps:
-            - name: Create GitHub App token
-              id: app-token
-              uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-              with:
-                  client-id: ${{ vars.GH_APP_CLIENT_ID }}
-                  permission-contents: read
-                  permission-issues: write
-                  private-key: ${{ secrets.gh_app_private_key }}
-
             - name: Checkout workflows repository
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
                   ref: ${{ job.workflow_sha }}
                   repository: ${{ job.workflow_repository }}
-                  token: ${{ steps.app-token.outputs.token }}
 
             - name: Evaluate issue type for non-member
               id: non_member_policy
@@ -87,7 +81,7 @@ jobs:
             - name: Add needs triage label to non-organization-member issue
               if: ${{ steps.non_member_policy.outputs.is_allowed_non_member_issue_type == 'true' }}
               env:
-                  GH_TOKEN: ${{ steps.app-token.outputs.token }}
+                  GH_TOKEN: ${{ github.token }}
                   ISSUE_NUMBER: ${{ inputs.issue_number }}
                   TRIAGE_LABEL_NAME: ${{ vars.NEEDS_TRIAGE_LABEL }}
               run: bash ./.github/scripts/add-needs-triage-label.sh
@@ -97,7 +91,7 @@ jobs:
               env:
                   CONTRIBUTING_GUIDELINES_URL: ${{ vars.CONTRIBUTING_GUIDELINES_URL }}
                   DISCUSSIONS_URL: ${{ inputs.discussions_url }}
-                  GH_TOKEN: ${{ steps.app-token.outputs.token }}
+                  GH_TOKEN: ${{ github.token }}
                   ISSUE_AUTHOR: ${{ inputs.issue_author }}
                   ISSUE_NUMBER: ${{ inputs.issue_number }}
                   NON_MEMBER_ALLOWED_ISSUE_TYPES: ${{ vars.NON_MEMBER_ALLOWED_ISSUE_TYPES }}
@@ -106,25 +100,17 @@ jobs:
     handle-member-issue:
         needs: classify-issue
         if: ${{ needs.classify-issue.outputs.is_organization_member == 'true' }}
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-slim
+        timeout-minutes: 5
         steps:
             - name: Create GitHub App token
               id: app-token
               uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
               with:
-                  client-id: ${{ vars.GH_APP_CLIENT_ID }}
-                  permission-contents: read
+                  client-id: ${{ vars.TRIAGE_APP_CLIENT_ID }}
                   permission-issues: read
                   permission-organization-projects: write
-                  private-key: ${{ secrets.gh_app_private_key }}
-
-            - name: Checkout workflows repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
-                  ref: ${{ job.workflow_sha }}
-                  repository: ${{ job.workflow_repository }}
-                  token: ${{ steps.app-token.outputs.token }}
+                  private-key: ${{ secrets.triage_app_private_key }}
 
             - name: Add organization member issue to project
               id: add-to-project
