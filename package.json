@@ -1,0 +1,46 @@
+{
+	"name": "@talentear/workflows",
+	"private": true,
+	"engines": {
+		"node": "^26.13.0"
+	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "^26.13.0",
+			"onFail": "error"
+		},
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12.0.0",
+			"onFail": "error"
+		}
+	},
+	"scripts": {
+		"prepare": "husky",
+		"lint:actions": "arbitre .github/workflows/*.yml",
+		"lint:eslint": "eslint . --max-warnings 0",
+		"lint:shell": "bash scripts/lint-shell.sh .github/scripts/*.sh scripts/*.sh",
+		"lint:links": "lychee --offline --include-fragments --hidden --extensions md .",
+		"lint": "pnpm run lint:shell && pnpm run lint:eslint && pnpm run lint:actions && pnpm run lint:links",
+		"format": "prettier --write --ignore-unknown .",
+		"format:check": "prettier --check --ignore-unknown .",
+		"check": "pnpm run lint && pnpm run format:check"
+	},
+	"devDependencies": {
+		"@eslint/markdown": "^9.0.0",
+		"eslint": "^10.17.0",
+		"eslint-plugin-markdown-preferences": "^0.44.0",
+		"eslint-plugin-yml": "^3.10.1",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.7.0",
+		"prettier": "3.10.3"
+	},
+	"lint-staged": {
+		"*.{md,yml,yaml}": "eslint --max-warnings 0 --no-warn-ignored",
+		"*.md": "lychee --offline --include-fragments --hidden",
+		"*.sh": "bash scripts/lint-shell.sh",
+		"*": "prettier --check --ignore-unknown",
+		".github/workflows/*.yml": "arbitre"
+	}
+}
