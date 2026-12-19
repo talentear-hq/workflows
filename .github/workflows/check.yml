@@ -19,6 +19,7 @@ jobs:
         uses: ./.github/workflows/check-pr-title.yml
 
     check:
+        name: Repository checks
         permissions:
             contents: read
         runs-on: ubuntu-slim

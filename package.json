@@ -25,16 +25,24 @@
 		"lint": "pnpm run lint:shell && pnpm run lint:eslint && pnpm run lint:actions && pnpm run lint:links",
 		"format": "prettier --write --ignore-unknown .",
 		"format:check": "prettier --check --ignore-unknown .",
-		"check": "pnpm run lint && pnpm run format:check"
+		"check": "pnpm run lint && pnpm run format:check",
+		"release": "semantic-release"
 	},
 	"devDependencies": {
 		"@eslint/markdown": "^9.0.0",
+		"@semantic-release/changelog": "^8.0.0",
+		"@semantic-release/commit-analyzer": "^14.0.0",
+		"@semantic-release/git": "^12.0.0",
+		"@semantic-release/github": "^13.0.0",
+		"@semantic-release/release-notes-generator": "^15.0.1",
+		"conventional-changelog-conventionalcommits": "^10.4.1",
 		"eslint": "^10.17.0",
 		"eslint-plugin-markdown-preferences": "^0.44.0",
 		"eslint-plugin-yml": "^3.10.1",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.7.0",
-		"prettier": "3.10.3"
+		"prettier": "3.10.3",
+		"semantic-release": "^26.0.2"
 	},
 	"lint-staged": {
 		"*.{md,yml,yaml}": "eslint --max-warnings 0 --no-warn-ignored",

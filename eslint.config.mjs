@@ -4,7 +4,7 @@ import markdownPreferences from "eslint-plugin-markdown-preferences";
 import yml from "eslint-plugin-yml";
 
 export default defineConfig([
-	globalIgnores(["pnpm-lock.yaml"]),
+	globalIgnores(["pnpm-lock.yaml", "CHANGELOG.md"]),
 	...yml.configs.recommended,
 	{
 		files: ["**/*.{yml,yaml}"],
