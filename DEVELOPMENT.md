@@ -33,4 +33,8 @@ For an issue triage change, set up the caller on the test repository's default b
 
 ## Releases and deployment
 
-Workflow versions are marked by Git tags. After publishing a tag, verify that it resolves to the intended commit. Calling repositories pin workflows by commit SHA and use Dependabot to propose routine updates. Upgrade major versions manually. Review breaking changes and make any required changes to the caller along with the new pin.
+On pushes to `main`, semantic-release uses squash commit titles to determine the next version. For each release, it commits `CHANGELOG.md`, tags that commit and publishes a GitHub Release.
+
+Use `fix` for bug fixes and `perf` for performance improvements. Both trigger a patch release. Use `feat` for a minor release and add `!` to any type for a breaking change. Types such as `refactor`, `docs` and `chore` ship with the next release unless marked as breaking.
+
+Calling repositories pin workflows by commit SHA. Dependabot proposes routine updates. Review breaking changes and update callers manually for major versions.
