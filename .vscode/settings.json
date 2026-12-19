@@ -12,6 +12,8 @@
 	"editor.defaultFormatter": "esbenp.prettier-vscode",
 	"editor.insertSpaces": false,
 
+	"eslint.validate": ["github-actions-workflow", "markdown", "yaml"],
+
 	"files.eol": "\n",
 	"files.insertFinalNewline": true,
 	"files.trimTrailingWhitespace": true

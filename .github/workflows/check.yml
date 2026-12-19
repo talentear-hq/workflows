@@ -1,0 +1,36 @@
+name: Check
+
+on:
+    pull_request:
+        branches: [main]
+        types: [opened, reopened, edited, synchronize]
+
+permissions: {}
+
+concurrency:
+    group: check-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+jobs:
+    check-pr-title:
+        name: PR Title
+        permissions:
+            pull-requests: read
+        uses: ./.github/workflows/check-pr-title.yml
+
+    check:
+        permissions:
+            contents: read
+        runs-on: ubuntu-slim
+        timeout-minutes: 10
+        env:
+            HUSKY: "0"
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+              with:
+                  require-lockfile: true
+            - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+            - run: pnpm run check
