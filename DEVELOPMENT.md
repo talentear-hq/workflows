@@ -25,7 +25,7 @@ Run `pnpm run check` for all repository checks.
 - `pnpm run lint` checks Bash, Markdown, local links, YAML and GitHub Actions workflows.
 - `pnpm run format:check` checks formatting. Use `pnpm run format` to apply it.
 
-The pre-commit hook uses lint-staged to check staged files. GitHub Actions runs `pnpm run check` for pull requests targeting `main`.
+The pre-commit hook uses lint-staged to check staged files. GitHub Actions runs `pnpm run check` for pull requests.
 
 Test workflow changes in GitHub Actions from a Talentear test repository. You can also use a test branch in an existing repository if the caller's trigger supports it. Set the caller's `uses` reference to the commit you want to test, which can be on a test branch in `workflows`.
 
