@@ -1,0 +1,24 @@
+name: Issue Triage
+
+on:
+    issues:
+        types: [opened]
+
+permissions: {}
+
+concurrency:
+    group: issue-triage-caller-${{ github.event.issue.number }}
+    cancel-in-progress: true
+
+jobs:
+    triage-issue:
+        permissions:
+            issues: write
+        uses: ./.github/workflows/issue-triage.yml
+        with:
+            discussions_url: https://github.com/${{ github.repository }}/discussions
+            issue_author: ${{ github.event.issue.user.login }}
+            issue_number: ${{ github.event.issue.number }}
+            issue_type_name: ${{ github.event.issue.type.name }}
+        secrets:
+            triage_app_private_key: ${{ secrets.TRIAGE_APP_PRIVATE_KEY }}
