@@ -40,7 +40,7 @@
 		"eslint-plugin-markdown-preferences": "^0.44.0",
 		"eslint-plugin-yml": "^3.10.1",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.7.0",
+		"lint-staged": "^17.7.1",
 		"prettier": "3.10.3",
 		"semantic-release": "^26.0.2"
 	},
