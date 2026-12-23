@@ -35,7 +35,7 @@
 		"@semantic-release/git": "^12.0.0",
 		"@semantic-release/github": "^13.0.0",
 		"@semantic-release/release-notes-generator": "^15.0.1",
-		"conventional-changelog-conventionalcommits": "^10.4.1",
+		"conventional-changelog-conventionalcommits": "^10.4.3",
 		"eslint": "^10.17.0",
 		"eslint-plugin-markdown-preferences": "^0.44.0",
 		"eslint-plugin-yml": "^3.10.1",
